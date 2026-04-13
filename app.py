@@ -370,13 +370,13 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown('<p class="metric-label">Navigation</p>', unsafe_allow_html=True)
-    page = st.radio("", [
-        "🏠 Overview",
-        "🤖 Model Performance",
-        "🗺️ State Clustering",
-        "🔮 Future Forecast",
-        "🧪 Scenario Analysis",
-        "🌱 Sustainability"
+    page = st.radio("Navigation", [
+    "🏠 Overview",
+    "🤖 Model Performance",
+    "🗺️ State Clustering",
+    "🔮 Future Forecast",
+    "🧪 Scenario Analysis",
+    "🌱 Sustainability"
     ], label_visibility="collapsed")
 
 # ─── MAIN CONTENT ─────────────────────────────────────────────────────────────
@@ -651,12 +651,15 @@ elif page == "🔮 Future Forecast":
     status_2030_all = future_df[future_df["year"]==2030][["state","future_status","future_supply_gap","predicted_peak_demand"]]
     status_2030_all = status_2030_all.sort_values("future_supply_gap", ascending=False)
     st.dataframe(
-        status_2030_all.rename(columns={
-            "state":"State","future_status":"Status",
-            "future_supply_gap":"Supply Gap (MW)","predicted_peak_demand":"Peak Demand (MW)"
-        }).style.format({"Supply Gap (MW)":"{:,.0f}","Peak Demand (MW)":"{:,.0f)"}),
-        use_container_width=True, hide_index=True
-    )
+    status_2030_all.rename(columns={
+        "state":"State","future_status":"Status",
+        "future_supply_gap":"Supply Gap (MW)","predicted_peak_demand":"Peak Demand (MW)"
+    }).style.format({
+        "Supply Gap (MW)": "{:,.0f}",
+        "Peak Demand (MW)": "{:,.0f}"
+    }),
+    use_container_width=True, hide_index=True
+   )
 
 # ═══════════════════════════════════════════════════════════════════
 # PAGE: SCENARIO ANALYSIS
